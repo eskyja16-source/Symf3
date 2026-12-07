@@ -1,0 +1,106 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Изменить игру{% endblock %}
+
+{% block body %}
+
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+
+    <h1 style="text-align: center; margin-bottom: 25px;">
+        Изменить игру
+    </h1>
+
+    {{ form_start(form) }}
+
+    {{ form_errors(form) }}
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.name, 'Название игры') }}
+        {{ form_widget(form.name, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.releaseYear, 'Год выпуска') }}
+        {{ form_widget(form.releaseYear, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.releaseYear) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.description, 'Описание игры') }}
+        {{ form_widget(form.description, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box; min-height: 60px;'}}) }}
+        {{ form_errors(form.description) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.price, 'Цена') }}
+        {{ form_widget(form.price, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.price) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.ageLimit, 'Возрастной рейтинг') }}
+        {{ form_widget(form.ageLimit, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.ageLimit) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        <label>Текущая обложка:</label>
+        <br>
+        {% if video_game.image %}
+            <img
+                src="{{ asset('uploads/games/' ~ video_game.image) }}"
+                alt="Обложка игры"
+                style="max-width: 180px; max-height: 180px; margin-top: 10px;"
+            >
+        {% endif %}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.image, 'Выбрать обложку') }}
+        {{ form_widget(form.image, {'attr': {'style': 'width: 100%; padding: 10px;'}}) }}
+        {{ form_errors(form.image) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.genre, 'Жанр') }}
+        {{ form_widget(form.genre, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.genre) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.developer, 'Разработчик') }}
+        {{ form_widget(form.developer, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.developer) }}
+    </div>
+
+    <div style="text-align: center; margin-top: 25px;">
+        <button type="submit">Обновить</button>
+    </div>
+
+    {{ form_end(form) }}
+
+    <div style="text-align: center; margin-top: 15px;">
+
+        <form method="post"
+              action="{{ path('app_video_game_delete', {'id': video_game.id}) }}"
+              onsubmit="return confirm('Удалить эту игру?');"
+              style="display: inline;">
+
+            <input type="hidden"
+                   name="_token"
+                   value="{{ csrf_token('delete' ~ video_game.id) }}">
+
+            <button type="submit">Удалить</button>
+        </form>
+
+        <a href="{{ path('app_video_game_index') }}">
+            <button type="button">Назад</button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

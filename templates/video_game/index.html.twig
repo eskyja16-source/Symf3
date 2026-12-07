@@ -1,0 +1,92 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Игры{% endblock %}
+
+{% block body %}
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+
+    <h1 style="text-align: center; margin-bottom: 25px;">
+        Игры
+    </h1>
+
+    {% for message in app.flashes('success') %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <a href="{{ path('app_video_game_new') }}">
+            <button type="button">Добавить игру</button>
+        </a>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+        <thead>
+            <tr>
+                <th style="padding: 10px;">ID</th>
+                <th style="padding: 10px;">Название</th>
+                <th style="padding: 10px;">Год выпуска</th>
+                <th style="padding: 10px;">Описание</th>
+                <th style="padding: 10px;">Цена</th>
+                <th style="padding: 10px;">Возрастной рейтинг</th>
+                <th style="padding: 10px;">Фото</th>
+                <th style="padding: 10px;">Жанр</th>
+                <th style="padding: 10px;">Разработчик</th>
+                <th style="padding: 10px;">Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for video_game in video_games %}
+                <tr>
+                    <td style="padding: 10px;">{{ video_game.id }}</td>
+                    <td style="padding: 10px;">{{ video_game.name }}</td>
+                    <td style="padding: 10px;">{{ video_game.releaseYear }}</td>
+                    <td style="padding: 10px;">{{ video_game.description }}</td>
+                    <td style="padding: 10px;">{{ video_game.price }}</td>
+                    <td style="padding: 10px;">{{ video_game.ageLimit }}</td>
+
+                    <td style="padding: 10px;">
+                        {% if video_game.image %}
+                            <img
+                                src="{{ asset('uploads/games/' ~ video_game.image) }}"
+                                alt="Обложка игры"
+                                style="max-width: 100px; max-height: 100px;"
+                            >
+                        {% else %}
+                            Нет фото
+                        {% endif %}
+                    </td>
+
+                    <td style="padding: 10px;">
+                        {{ video_game.genre ? video_game.genre.name : '' }}
+                    </td>
+
+                    <td style="padding: 10px;">
+                        {{ video_game.developer ? video_game.developer.name : '' }}
+                    </td>
+
+                    <td style="padding: 10px;">
+                        <a href="{{ path('app_video_game_edit', {'id': video_game.id}) }}">
+                            <button type="button">Изменить</button>
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="10" style="padding: 15px;">
+                        Игр пока нет
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

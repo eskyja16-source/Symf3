@@ -1,0 +1,78 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить игру{% endblock %}
+
+{% block body %}
+
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+
+    <h1 style="text-align: center; margin-bottom: 25px;">
+        Создать новую игру
+    </h1>
+
+    {{ form_start(form) }}
+
+    {{ form_errors(form) }}
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.name, 'Название игры') }}
+        {{ form_widget(form.name, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.releaseYear, 'Год выпуска') }}
+        {{ form_widget(form.releaseYear, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.releaseYear) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.description, 'Описание игры') }}
+        {{ form_widget(form.description, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box; min-height: 60px;'}}) }}
+        {{ form_errors(form.description) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.price, 'Цена') }}
+        {{ form_widget(form.price, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.price) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.ageLimit, 'Возрастной рейтинг') }}
+        {{ form_widget(form.ageLimit, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.ageLimit) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.image, 'Выбрать обложку') }}
+        {{ form_widget(form.image, {'attr': {'style': 'width: 100%; padding: 10px;'}}) }}
+        {{ form_errors(form.image) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.genre, 'Жанр') }}
+        {{ form_widget(form.genre, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.genre) }}
+    </div>
+
+    <div style="margin-bottom: 18px;">
+        {{ form_label(form.developer, 'Разработчик') }}
+        {{ form_widget(form.developer, {'attr': {'style': 'width: 100%; padding: 10px; box-sizing: border-box;'}}) }}
+        {{ form_errors(form.developer) }}
+    </div>
+
+    <div style="text-align: center; margin-top: 25px;">
+        <button type="submit">Добавить игру</button>
+
+        <a href="{{ path('app_video_game_index') }}">
+            <button type="button">Назад</button>
+        </a>
+    </div>
+
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}
